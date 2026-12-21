@@ -1,0 +1,24 @@
+---
+import data from '../data/site.json';
+interface Props { kind: 'condition' | 'about' | 'faq'; current: string }
+const { kind, current } = Astro.props;
+const about = [
+  { title: 'Dr. Kristen Duncan', path: '/about-our-doctors/' },
+  { title: 'Our Staff', path: '/about-our-staff/' },
+];
+const links = kind === 'condition' ? data.conditions : kind === 'faq' ? data.faqs : about;
+---
+<aside class="bg-mist px-8 py-12 md:min-h-full md:px-10">
+  {kind === 'about' && (
+    <>
+      <h2 class="mb-2 text-2xl font-bold text-navy">About Duncan Eye</h2>
+      <p class="mb-6 text-sm text-body">Duncan Eye has the only female comprehensive ophthalmologists in Memphis, Tn.</p>
+    </>
+  )}
+  {kind === 'faq' && <h2 class="mb-4 text-2xl font-bold text-navy">FAQ</h2>}
+  <ul class="space-y-4">
+    {links.map((l) => (
+      <li><a href={l.path} class:list={['block text-lg font-bold leading-snug hover:text-sky-dark', l.path === current ? 'text-sky-dark' : 'text-navy']}>{l.title}</a></li>
+    ))}
+  </ul>
+</aside>

@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+---
+<Base title="Page Not Found - Duncan Eye PLLC" path="/404/">
+  <Hero lines={['Page not', 'found']} cta={false} />
+  <section class="py-16"><div class="mx-auto max-w-[1080px] px-6 text-xl text-navy">
+    <p>Sorry, that page doesn’t exist. Try the <a href="/" class="text-sky-dark">home page</a> or our <a href="/patient-resources/" class="text-sky-dark">patient resources</a>.</p>
+  </div></section>
+</Base>

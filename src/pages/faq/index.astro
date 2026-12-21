@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import data from '../../data/site.json';
+import { site } from '../../data/site';
+const meta = data.other['/faq/'];
+---
+<Base title={meta.metaTitle} description={meta.description} path="/faq/">
+  <Hero lines={meta.heroLines} bg="/uploads/2019/09/FAQ-coverimage.jpg" />
+  <div class="mx-auto grid max-w-[1080px] md:grid-cols-[1fr_320px]">
+    <article class="px-6 py-12 md:pr-12">
+      <h1 class="text-[38px] font-bold text-navy">Frequently Asked Questions</h1>
+      <h2 class="mt-8 text-2xl font-bold text-navy">Have a Question?</h2>
+      <p class="mt-2 text-lg"><a href="/contact/" class="text-sky-dark hover:underline">Contact Us</a></p>
+      <p class="mt-4 text-lg leading-relaxed">Duncan Eye, PLLC<br />{site.street}<br />{site.city}, {site.state} {site.zip}<br />Phone: <a href={site.phoneHref} class="text-sky-dark">{site.phone}</a><br />Fax: {site.fax}</p>
+    </article>
+    <aside class="bg-mist px-8 py-12 md:px-10">
+      <h2 class="mb-4 text-2xl font-bold text-navy">FAQ</h2>
+      <ul class="space-y-4">
+        {data.faqs.map((f) => <li><a href={f.path} class="flex items-start gap-3 text-lg font-bold text-navy hover:text-sky-dark"><span class="mt-1 text-sky">?</span>{f.title}</a></li>)}
+      </ul>
+    </aside>
+  </div>
+</Base>

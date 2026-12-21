@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import { site, nav } from '../data/site';
+interface Props { title: string; description?: string; path?: string; jsonld?: object[] }
+const { title, description = '', path = Astro.url.pathname, jsonld = [] } = Astro.props;
+const canonical = new URL(path, site.url).toString();
+const org = {
+  '@context': 'https://schema.org',
+  '@type': ['MedicalClinic', 'Physician'],
+  name: site.name,
+  url: site.url,
+  logo: site.url + '/uploads/2019/03/logo.png',
+  image: site.url + '/uploads/2019/10/Duncan-Eye-Building-1.jpg',
+  telephone: '+1-901-692-5780',
+  faxNumber: '+1-901-692-5789',
+  medicalSpecialty: 'Ophthalmology',
+  address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: site.city, addressRegion: site.state, postalCode: site.zip, addressCountry: 'US' },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+  openingHours: site.hours.map((h) => h.schema),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={site.url + '/uploads/2019/10/Duncan-Eye-Building-1.jpg'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  </head>
+  <body>
+    <header id="top" class="absolute inset-x-0 top-0 z-50 px-4 pt-0 md:px-0">
+      <div class="mx-auto flex max-w-[1080px] items-center justify-between bg-white px-5 py-3 shadow-sm md:px-6 md:py-4">
+        <a href="/" aria-label={site.name}><img src="/uploads/2019/03/logo.png" alt="Duncan Eye" width="170" height="38" class="h-8 w-auto md:h-9" /></a>
+        <nav class="hidden md:block" aria-label="Main">
+          <ul class="flex items-center gap-9 text-[15px] uppercase text-ink">
+            {nav.map((item) => (
+              <li class="group relative">
+                <a href={item.href} class="block py-2 hover:text-sky-dark" {...(item.external ? { target: '_blank', rel: 'noopener' } : {})}>{item.label}</a>
+                {item.children && (
+                  <ul class="invisible absolute top-full right-0 z-10 w-64 border-t-[3px] border-sky bg-white py-3 text-sm normal-case opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                    {item.children.map((c) => <li><a href={c.href} class="block px-5 py-1.5 hover:bg-mist hover:text-sky-dark">{c.label}</a></li>)}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <details class="md:hidden">
+          <summary class="flex cursor-pointer list-none items-center gap-2 text-sm font-bold uppercase text-navy" aria-label="Menu">
+            Menu <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </summary>
+          <ul class="absolute inset-x-4 mt-3 border-t-[3px] border-sky bg-white p-4 shadow-lg">
+            {nav.map((item) => (
+              <li class="border-b border-gray-100 last:border-0">
+                <a href={item.href} class="block py-2 font-bold uppercase text-ink">{item.label}</a>
+                {item.children && <ul class="pb-2 pl-4 text-sm">{item.children.map((c) => <li><a href={c.href} class="block py-1 text-body">{c.label}</a></li>)}</ul>}
+              </li>
+            ))}
+          </ul>
+        </details>
+      </div>
+    </header>
+
+    <main><slot /></main>
+
+    <footer class="bg-navy text-white">
+      <div class="mx-auto grid max-w-[1080px] gap-8 px-6 pt-16 pb-6 sm:grid-cols-2 md:grid-cols-[1fr_1fr_1fr_2.6fr]">
+        <div>
+          <h2 class="mb-2 text-lg font-bold"><a href="/about-our-doctors/">About</a></h2>
+          <ul class="space-y-2 text-[15px] font-light"><li><a href="/about-our-doctors/" class="hover:text-sky">About Our Doctor</a></li><li><a href="/about-our-staff/" class="hover:text-sky">Our Staff</a></li></ul>
+        </div>
+        <div>
+          <h2 class="mb-2 text-lg font-bold">Patient Forms</h2>
+          <ul class="space-y-2 text-[15px] font-light"><li><a href={site.forms.newPatient.href} class="hover:text-sky">New Patient Registration Packet</a></li><li><a href={site.forms.cataractFooterOld.href} class="hover:text-sky">Cataract Consent Forms</a></li></ul>
+        </div>
+        <div>
+          <h2 class="mb-2 text-lg font-bold"><a href="/contact/">Contact</a></h2>
+          <ul class="space-y-2 text-[15px] font-light"><li><a href="/contact/" class="hover:text-sky">Contact</a></li><li><a href={site.billPay} class="hover:text-sky" target="_blank" rel="noopener">Bill Pay</a></li></ul>
+        </div>
+        <div class="space-y-3 text-[17px] font-light">
+          <p>{site.street} | {site.city}, {site.stateLong} {site.zip}</p>
+          <p>Phone: <a href={site.phoneHref} class="text-sky">{site.phone}</a></p>
+          <p>Fax: <span class="text-sky">{site.fax}</span></p>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
+      </div>
+      <p class="pt-6 pb-16 text-center text-lg font-bold">© {new Date().getFullYear()} {site.name} | All Rights Reserved</p>
+    </footer>
+  </body>
+</html>

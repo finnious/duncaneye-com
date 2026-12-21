@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { site } from '../data/site';
+---
+<Base title="Thank You - Duncan Eye PLLC" path="/thank-you/">
+  <Hero lines={['Thank', 'you']} cta={false} />
+  <section class="py-16"><div class="mx-auto max-w-[1080px] px-6 text-xl text-navy">
+    <p>Thanks for your message. Our office will get back to you soon.</p>
+    <p class="mt-4">To make an appointment, please call <a href={site.phoneHref} class="text-sky-dark">{site.phone}</a>.</p>
+  </div></section>
+</Base>

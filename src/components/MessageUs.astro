@@ -1,0 +1,29 @@
+---
+import { site } from '../data/site';
+---
+<section id="message-us" class="py-16">
+  <div class="mx-auto grid max-w-[1080px] px-4 md:grid-cols-[300px_1fr]">
+    <form method="post" action="/api/contact" class="bg-navy px-8 py-10 text-white">
+      <h2 class="mb-6 text-center text-3xl font-light">Message us!</h2>
+      <label class="sr-only" for="mu-name">Name</label>
+      <input id="mu-name" name="name" required placeholder="Name" class="mb-3 w-full bg-white px-3 py-2.5 text-sm text-ink" />
+      <label class="sr-only" for="mu-email">Email</label>
+      <input id="mu-email" name="email" type="email" required placeholder="Email" class="mb-3 w-full bg-white px-3 py-2.5 text-sm text-ink" />
+      <label class="sr-only" for="mu-phone">Phone</label>
+      <input id="mu-phone" name="phone" type="tel" placeholder="Phone" class="mb-3 w-full bg-white px-3 py-2.5 text-sm text-ink" />
+      <label class="sr-only" for="mu-msg">Message</label>
+      <textarea id="mu-msg" name="message" rows="5" placeholder="Message" class="mb-5 w-full bg-white px-3 py-2.5 text-sm text-ink"></textarea>
+      <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+      <button class="rounded-full bg-sky px-7 py-2 text-lg font-bold uppercase text-white hover:bg-sky-dark">Send</button>
+    </form>
+    <div class="grid bg-mist md:grid-cols-2">
+      <div class="px-8 py-10">
+        <h2 class="mb-4 text-3xl font-bold text-navy">{site.name}</h2>
+        <p class="mb-4 text-xl text-navy">6363 Poplar Ave, Memphis, TN 38119, USA</p>
+        {site.hours.map((h) => <p class="text-lg text-navy">{h.days} {h.time}</p>)}
+        <a href={site.mapsLink} target="_blank" rel="noopener" class="btn mt-6">Directions</a>
+      </div>
+      <iframe src={site.mapEmbed} title="Map to Duncan Eye" loading="lazy" class="h-80 w-full border-0 md:h-full" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>

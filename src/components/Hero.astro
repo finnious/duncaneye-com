@@ -1,0 +1,16 @@
+---
+interface Props { lines: string[]; bg?: string; tall?: boolean; sub?: string; cta?: boolean; small?: boolean }
+const { lines, bg = '/uploads/2019/03/Layer-6.webp', tall = false, sub, cta = true, small = false } = Astro.props;
+const [first, ...rest] = lines;
+---
+<section class:list={['relative flex items-center bg-[#6d93b0] bg-cover bg-[position:70%_center]', tall ? 'min-h-[620px] md:min-h-[720px]' : 'min-h-[480px] md:min-h-[560px]']} style={`background-image:url('${bg}')`}>
+  <div class="absolute inset-0 bg-gradient-to-r from-[#5d84a3]/85 to-[#5d84a3]/30 md:hidden" aria-hidden="true"></div>
+  <div class="relative mx-auto w-full max-w-[1080px] px-6 pt-24">
+    <div class="max-w-[640px]">
+      <p class:list={['font-black uppercase leading-[0.95] text-white', small ? 'text-3xl md:text-5xl' : 'text-5xl md:text-[78px]']}>{first}</p>
+      {rest.map((l) => <p class:list={['font-black uppercase leading-[0.95] text-navy', small ? 'text-4xl md:text-6xl' : 'text-5xl md:text-[78px]']}>{l}</p>)}
+      {sub && <p class="mt-3 text-xl font-light text-white md:text-[27px]">{sub}</p>}
+      {cta && <a href="/contact/" class="btn mt-8">Make an appointment</a>}
+    </div>
+  </div>
+</section>

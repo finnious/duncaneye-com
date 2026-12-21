@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import data from '../data/site.json';
+import { site } from '../data/site';
+const meta = data.other['/patient-forms/'];
+---
+<Base title={meta.metaTitle} description="Download the Duncan Eye new patient registration packet and cataract consent forms." path="/patient-forms/">
+  <Hero lines={['Patient Forms']} />
+  <section class="py-16">
+    <div class="mx-auto max-w-[1080px] px-6">
+      <h1 class="mb-8 text-[38px] font-bold text-navy">Patient Forms</h1>
+      <ul class="space-y-4 text-xl">
+        <li><a href={site.forms.newPatient.href} class="text-sky-dark hover:underline">{site.forms.newPatient.label} (PDF)</a></li>
+        <li><a href={site.forms.cataract.href} class="text-sky-dark hover:underline">{site.forms.cataract.label} (PDF)</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import data from '../data/site.json';
+const meta = data.other['/patient-resources/'];
+---
+<Base title={meta.metaTitle} description={meta.description} path="/patient-resources/">
+  <Hero lines={meta.heroLines} />
+  <section class="py-16">
+    <div class="mx-auto max-w-[1080px] px-6">
+      <h1 class="mb-10 text-center text-[38px] font-bold text-navy">Patient Resources</h1>
+      <ul class="grid gap-x-10 gap-y-5 sm:grid-cols-2 md:grid-cols-3">
+        {data.conditions.map((c) => <li><a href={c.path} class="text-xl text-navy hover:text-sky-dark">{c.title}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

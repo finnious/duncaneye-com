@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import MessageUs from '../components/MessageUs.astro';
+import data from '../data/site.json';
+import { site, testimonials } from '../data/site';
+const meta = data.other['/'];
+const offers = [
+  { title: 'Eye Doctor', href: '/eye-doctor/', img: '/uploads/2019/03/5.png' },
+  { title: 'Eye Exam', href: '/eye-exam/', img: '/uploads/2019/03/4.png' },
+  { title: 'Doctor Near Me', href: '/eye-doctor-near-me/', img: '/uploads/2019/03/3.png' },
+];
+const conditions = [
+  { title: 'Glaucoma', href: '/glaucoma/' },
+  { title: 'Cataracts', href: '/cataracts-and-cataracts-surgery/' },
+  { title: 'Dry Eye', href: '/dry-eye/' },
+  { title: 'Conjunctivitis', href: '/conjunctivitis/' },
+];
+---
+<Base title={meta.metaTitle} description={meta.description} path="/">
+  <Hero lines={['We provide exceptional', 'eye care']} sub="in a friendly and comfortable atmosphere." bg="/uploads/2019/03/Hero.webp" tall />
+
+  <section class="bg-mist pt-16 pb-0 text-center">
+    <div class="mx-auto max-w-[1080px] px-6">
+      <a href={site.billPay} target="_blank" rel="noopener" class="inline-block rounded-full bg-sky px-6 py-2 text-xl text-white hover:bg-sky-dark">Bill Pay</a>
+      <h1 class="mx-auto mt-8 max-w-sm text-4xl font-bold leading-tight text-navy">Duncan Eye PLLC Memphis Tn</h1>
+      <h2 class="mt-8 text-[38px] font-bold text-navy">What is Duncan Eye?</h2>
+      <p class="mx-auto mt-3 max-w-xl text-xl text-navy">A comprehensive medical and surgical ophthalmology practice that provides complete eye care services, including eye exams; diagnosis and treatment of eye diseases; and cataract, eyelid, and glaucoma surgeries.</p>
+    </div>
+    <div class="mx-auto mt-10 max-w-[1080px] bg-navy px-8 py-14 text-left text-lg text-white md:px-44">
+      <p class="mb-5">Dear Valued Patient,</p>
+      <p class="mb-5">On behalf of Duncan Eye, PLLC, we would like to make you aware of a change to our current health care team. As of June 30, 2024, Dr. Emily Graves will no longer be an employed physician of Duncan Eye. We wish Dr. Graves the best in her new practice location. Should you wish to continue your care with Dr. Graves, she will continue to practice medicine at <strong>Rayner Eye Clinic</strong> located at <strong>6762 Getwell Road, Southaven, Mississippi</strong> and can be reached at <strong>(662)890-1112</strong>.</p>
+      <p class="mb-5">As a patient of Duncan Eye, you may call our office and request to be seen by our remaining practitioner, Dr. Kristen Duncan. If you have an upcoming appointment with us and would like to be seen, we will do our best to keep appointment time and date or as close as possible. If you do not have a current appointment, but would like to be seen, we would be happy to make an appointment for you to coordinate your ongoing treatment in a seamless manner to accommodate your needs. Please be patient with us as we transition from a two-physician practice to a single physician practice.</p>
+      <p class="mb-5">Your medical records are being stored in our offices. If you choose to receive care from another physician outside our group, please complete, sign and return a HIPAA Authorization form which can be obtained at any physician’s office. We will send copies of your records to your physician in a timely manner. Should you have any questions or concerns, please do not hesitate to give us a call at <strong>(901)692-5780</strong>. We will be happy to assist you in answering your questions.</p>
+      <p class="mb-5">Thank you for trusting Duncan Eye for your Ophthalmology needs. We look forward to continuing to serve you for years to come.</p>
+      <p>Sincerely,<br />Kristen Duncan, M.D.</p>
+    </div>
+  </section>
+
+  <section class="bg-mist py-16">
+    <div class="mx-auto grid max-w-[1080px] gap-10 px-6 text-center text-sm sm:grid-cols-2">
+      <figure><a href="/uploads/2019/10/Duncan-Eye-Building-1.jpg"><img src="/uploads/2019/10/Duncan-Eye-Building-1.jpg" alt="Duncan Eye building at Poplar Ave and Massey Rd" width="300" height="225" loading="lazy" class="mx-auto" /></a><figcaption class="mt-4">Located at Poplar Ave and Massey Rd.</figcaption></figure>
+      <figure><a href="/uploads/2019/10/Duncan-Eye-Reserved-Parking.jpg"><img src="/uploads/2019/10/Duncan-Eye-Reserved-Parking.jpg" alt="Reserved patient parking" width="300" height="225" loading="lazy" class="mx-auto" /></a><figcaption class="mt-4">Look for our reserved parking.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="py-16 text-center">
+    <div class="mx-auto grid max-w-[1080px] items-start gap-6 px-6 sm:grid-cols-3">
+      <a href="/contact/" class="rounded-full bg-sky px-6 py-3 text-xl text-white hover:bg-sky-dark">Driving Directions</a>
+      <a href={site.forms.newPatient.href} class="rounded-full bg-sky px-6 py-3 text-xl text-white hover:bg-sky-dark">New Patient Registration Packet</a>
+      <a href={site.forms.cataract.href} class="rounded-full bg-sky px-6 py-3 text-xl text-white hover:bg-sky-dark">Cataract Consent Forms</a>
+    </div>
+    <h2 class="mt-20 text-[38px] font-bold text-navy">Our Doctor</h2>
+    <a href="/about-our-doctors/" class="group mt-4 inline-block">
+      <img src="/uploads/2019/03/Kristen.png" alt="Kristen T. Duncan, MD" width="330" height="400" loading="lazy" class="mx-auto w-[330px]" />
+      <span class="mt-2 block text-2xl font-bold text-navy group-hover:text-sky-dark">Kristen T. Duncan, MD</span>
+    </a>
+  </section>
+
+  <section class="bg-mist py-16">
+    <h2 class="mb-10 text-center text-[38px] font-bold text-navy">What We Offer</h2>
+    <div class="mx-auto grid max-w-[1080px] gap-8 px-6 sm:grid-cols-3">
+      {offers.map((o) => (
+        <a href={o.href} class="group bg-white shadow-sm">
+          <img src={o.img} alt="" width="450" height="218" loading="lazy" class="w-full" />
+          <span class="block py-3 text-center text-2xl font-bold text-navy group-hover:text-sky-dark">{o.title}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-white bg-[url('/uploads/2019/03/BGWhyYouShould.png')] bg-left bg-no-repeat bg-[length:auto_100%] py-20 text-center">
+    <div class="mx-auto max-w-xl px-6">
+      <h2 class="text-3xl font-bold text-navy">Our Mission</h2>
+      <p class="mt-4 text-xl text-navy">At Duncan Eye, we strive to improve the quality of life for our patients through providing exceptional eye care utilizing state of the art technology in a friendly and comfortable atmosphere.</p>
+    </div>
+  </section>
+
+  <section class="bg-navy py-20 text-center text-white">
+    <div class="mx-auto max-w-2xl px-6">
+      <h2 class="text-3xl font-bold">Why You Should Choose Us</h2>
+      <p class="mt-4 text-xl font-light">Are you looking for as small, intimate and personable Memphis eye doctor that treats you like the person you are and not a number on the bottom line?</p>
+    </div>
+  </section>
+
+  <section class="bg-mist py-16 text-center">
+    <h2 class="text-3xl font-bold text-navy">Other Eye Conditions We Treat</h2>
+    <div class="mx-auto mt-8 grid max-w-[1180px] grid-cols-2 gap-6 px-6 md:grid-cols-4">
+      {conditions.map((c) => <a href={c.href} class="border border-navy py-4 text-2xl font-light text-navy hover:bg-white">{c.title}</a>)}
+    </div>
+    <a href="/patient-resources/" class="btn mt-10">Patient resources</a>
+  </section>
+
+  <section class="py-16 text-center">
+    <div class="mx-auto grid max-w-[1080px] gap-12 px-6 md:grid-cols-2">
+      {testimonials.map((t) => (
+        <figure>
+          <figcaption class="text-2xl font-light text-navy">{t.name}</figcaption>
+          <blockquote class="mt-3 text-lg text-navy">{t.text}</blockquote>
+          <img src="/uploads/2019/03/stars.png" alt="5 stars" class="mx-auto mt-3 h-5 w-auto" loading="lazy" />
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <MessageUs />
+</Base>

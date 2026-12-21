@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Sidebar from '../components/Sidebar.astro';
+import data from '../data/site.json';
+
+export function getStaticPaths() {
+  return data.pages.map((p) => ({ params: { slug: p.path.replace(/^\/|\/$/g, '') }, props: { page: p } }));
+}
+const { page } = Astro.props as { page: (typeof data.pages)[number] & { body?: string; blocks?: string[][] } };
+const bg = page.kind === 'faq' ? '/uploads/2019/09/FAQ-coverimage.jpg' : '/uploads/2019/03/Layer-6.webp';
+const lines = page.kind === 'faq' ? ['FAQ', page.title] : page.heroLines;
+const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://duncaneye.com/' },
+  ...(page.kind === 'condition' ? [{ '@type': 'ListItem', position: 2, name: 'Patient Resources', item: 'https://duncaneye.com/patient-resources/' }] : []),
+  ...(page.kind === 'faq' ? [{ '@type': 'ListItem', position: 2, name: 'FAQ', item: 'https://duncaneye.com/faq/' }] : []),
+  { '@type': 'ListItem', position: page.kind === 'condition' || page.kind === 'faq' ? 3 : 2, name: page.title, item: 'https://duncaneye.com' + page.path },
+] };
+---
+<Base title={page.metaTitle} description={page.description} path={page.path} jsonld={[crumbs]}>
+  <Hero lines={lines} bg={bg} small={page.kind === 'faq'} />
+  {page.kind === 'marketing' ? (
+    <div>
+      {page.blocks!.map((block, i) => (
+        <section class:list={['py-16', i % 2 === 1 ? 'bg-mist' : 'bg-white']}>
+          <div class:list={['mx-auto max-w-[1080px] px-6', block.length > 2 ? 'grid gap-10 md:grid-cols-2' : '', block.length === 3 ? 'md:grid-cols-3' : '']}>
+            {block.map((html) => <div class:list={['wp', block.length === 1 && i === 0 ? 'text-center text-xl text-navy' : '']} set:html={html} />)}
+          </div>
+        </section>
+      ))}
+      <section class="bg-navy py-14 text-center">
+        <a href="/contact/" class="btn">Make an appointment</a>
+      </section>
+    </div>
+  ) : (
+    <div class="mx-auto grid max-w-[1080px] md:grid-cols-[1fr_320px]">
+      <article class="wp px-6 py-12 md:pr-12" set:html={page.body} />
+      <Sidebar kind={page.kind as 'condition' | 'about' | 'faq'} current={page.path} />
+    </div>
+  )}
+</Base>
